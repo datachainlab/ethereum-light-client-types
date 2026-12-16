@@ -41,7 +41,7 @@ func wrapProofErr(err error) error {
 		return nil
 	}
 	msg := strings.ToLower(err.Error())
-	if strings.Contains(msg, "archive") || strings.Contains(msg, "missing trie node") {
+	if strings.Contains(msg, "archive") || strings.Contains(msg, "missing trie node") || strings.Contains(msg, "unknown state") {
 		return fmt.Errorf("%w: %v", ErrArchiveStateUnavailable, err)
 	}
 	return err
