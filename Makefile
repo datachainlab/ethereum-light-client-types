@@ -28,7 +28,7 @@ proto-gen:
 .PHONY: lint-tools
 lint-tools:
 	rustup component add rustfmt clippy
-	cargo install cargo-machete
+	cargo install --locked cargo-machete
 
 .PHONY: fmt
 fmt:
