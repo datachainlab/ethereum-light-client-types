@@ -15,8 +15,8 @@ prost = "0.11"
 
 ethereum-light-client-types = { path = "../../type" }
 ethereum-light-client-proto = { path = "../../proto" }
-ethereum-consensus = { git = "https://github.com/datachainlab/ethereum-light-client-rs", rev = "v0.3.0" }
-ethereum-light-client-verifier = { git = "https://github.com/datachainlab/ethereum-light-client-rs", rev = "v0.3.0" }
+ethereum-consensus = { git = "https://github.com/datachainlab/ethereum-light-client-rs", rev = "a50ca20a836382a53d6e18b2a1ad8f4f7aa047d1" }
+ethereum-light-client-verifier = { git = "https://github.com/datachainlab/ethereum-light-client-rs", rev = "a50ca20a836382a53d6e18b2a1ad8f4f7aa047d1" }
 
 [build-dependencies]
 tonic-build = "0.9"
