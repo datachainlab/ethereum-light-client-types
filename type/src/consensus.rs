@@ -229,7 +229,7 @@ impl<const SYNC_COMMITTEE_SIZE: usize> TryFrom<ProtoTrustedSyncCommittee>
         Ok(TrustedSyncCommittee {
             height: trusted_height.clone().into(),
             sync_committee: SyncCommittee {
-                pubkeys: Vector::<PublicKey, SYNC_COMMITTEE_SIZE>::from_iter(
+                pubkeys: Vector::<PublicKey, SYNC_COMMITTEE_SIZE>::try_from(
                     value
                         .sync_committee
                         .as_ref()
@@ -239,7 +239,13 @@ impl<const SYNC_COMMITTEE_SIZE: usize> TryFrom<ProtoTrustedSyncCommittee>
                         .into_iter()
                         .map(|pk| pk.try_into())
                         .collect::<Result<Vec<PublicKey>, _>>()?,
-                ),
+                )
+                .map_err(|(pubkeys, _)| {
+                    Error::InvalidSyncCommitteePubkeysLength {
+                        expected: SYNC_COMMITTEE_SIZE,
+                        got: pubkeys.len(),
+                    }
+                })?,
                 aggregate_pubkey: PublicKey::try_from(
                     value
                         .sync_committee
@@ -579,7 +585,7 @@ pub fn convert_proto_to_consensus_update<const SYNC_COMMITTEE_SIZE: usize>(
         } else {
             Some((
                 SyncCommittee {
-                    pubkeys: Vector::<PublicKey, SYNC_COMMITTEE_SIZE>::from_iter(
+                    pubkeys: Vector::<PublicKey, SYNC_COMMITTEE_SIZE>::try_from(
                         consensus_update
                             .next_sync_committee
                             .clone()
@@ -588,7 +594,13 @@ pub fn convert_proto_to_consensus_update<const SYNC_COMMITTEE_SIZE: usize>(
                             .into_iter()
                             .map(|pk| pk.try_into())
                             .collect::<Result<Vec<PublicKey>, _>>()?,
-                    ),
+                    )
+                    .map_err(|(pubkeys, _)| {
+                        Error::InvalidSyncCommitteePubkeysLength {
+                            expected: SYNC_COMMITTEE_SIZE,
+                            got: pubkeys.len(),
+                        }
+                    })?,
                     aggregate_pubkey: PublicKey::try_from(
                         consensus_update
                             .next_sync_committee
