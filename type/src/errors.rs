@@ -131,6 +131,8 @@ pub enum Error {
     InvalidH256Length { field: String, got: usize },
     #[error("invalid version length for field {field}: expected 4, got {got}")]
     InvalidVersionLength { field: String, got: usize },
+    #[error("invalid sync committee pubkeys length: expected {expected}, got {got}")]
+    InvalidSyncCommitteePubkeysLength { expected: usize, got: usize },
 
     // ========================================================================
     // External library errors (with impl From)

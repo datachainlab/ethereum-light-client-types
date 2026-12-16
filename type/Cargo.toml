@@ -8,16 +8,16 @@ serde = { version = "1.0", default-features = false, features = ["derive", "allo
 thiserror = { version = "2.0", default-features = false }
 rlp = { version = "0.5.2", default-features = false }
 tiny-keccak = { version = "2.0.2", default-features = false }
-ssz-rs = { git = "https://github.com/bluele/ssz_rs", branch = "serde-no-std", default-features = false, features = ["serde"] }
+ssz_rs = { version = "0.9.0", default-features = false, features = ["serde"] }
 hex = { version = "0.4", default-features = false, features = ["alloc"] }
 
 ethereum-light-client-proto = { path = "../proto", default-features = false }
 
 # ethereum-light-client-rs
-ethereum-consensus = { git = "https://github.com/datachainlab/ethereum-light-client-rs", rev = "v0.3.0", default-features = false }
-ethereum-light-client-verifier = { git = "https://github.com/datachainlab/ethereum-light-client-rs", rev = "v0.3.0", default-features = false }
+ethereum-consensus = { git = "https://github.com/datachainlab/ethereum-light-client-rs", rev = "a50ca20a836382a53d6e18b2a1ad8f4f7aa047d1", default-features = false }
+ethereum-light-client-verifier = { git = "https://github.com/datachainlab/ethereum-light-client-rs", rev = "a50ca20a836382a53d6e18b2a1ad8f4f7aa047d1", default-features = false }
 
 
 [dev-dependencies]
 hex-literal = "0.4"
-ethereum-light-client-verifier = { git = "https://github.com/datachainlab/ethereum-light-client-rs", rev = "v0.3.0", default-features = false, features = ["test-utils"] }
+ethereum-light-client-verifier = { git = "https://github.com/datachainlab/ethereum-light-client-rs", rev = "a50ca20a836382a53d6e18b2a1ad8f4f7aa047d1", default-features = false, features = ["test-utils"] }
